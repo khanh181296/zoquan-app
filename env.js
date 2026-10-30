@@ -97,7 +97,8 @@ const buildTimeEnv = parse(buildTimeSchema, {
 
 // Production must ship real AdMob IDs; Google's sample IDs earn nothing and only suit testing.
 // EAS sets EAS_BUILD_PLATFORM, so an Android release does not wait for the iOS IDs.
-if (appEnv === 'production') {
+// NO_ADS=1 ships a release with no ad placements, so no AdMob IDs are needed yet
+if (appEnv === 'production' && process.env.NO_ADS !== '1') {
   const platform = process.env.EAS_BUILD_PLATFORM
   const ids = (os) => [
     `ADMOB_${os.toUpperCase()}_APP_ID`,

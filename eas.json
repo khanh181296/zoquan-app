@@ -46,7 +46,8 @@
         "EXPO_NO_DOTENV": "1",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true",
         "SUPPORT_EMAIL": "duckhanh181296@gmail.com",
-        "EAS_PROJECT_ID": "b94ae6ca-99cf-4035-9e06-9c50b487e85e"
+        "EAS_PROJECT_ID": "b94ae6ca-99cf-4035-9e06-9c50b487e85e",
+        "NO_ADS": "1"
       }
     },
     "e2e": {
