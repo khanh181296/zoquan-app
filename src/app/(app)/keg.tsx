@@ -58,7 +58,7 @@ export default function KegScreen() {
 
         {keg ? (
           <View className="items-center gap-3 rounded-3xl border border-border bg-card p-5">
-            <KegBarrel share={share} low={low} />
+            <KegBarrel share={share} low={low} sizeL={keg.sizeMl / 1000} />
             <Text
               testID="keg-left"
               className={cn(
