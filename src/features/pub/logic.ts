@@ -23,7 +23,10 @@ export type Line = { itemId: string; qty: number }
 /** A table that is sitting: what it has ordered so far */
 export type OpenBill = { tableId: string; openedAt: number; lines: Line[] }
 
-export type PayMethod = 'cash' | 'transfer'
+export type PayMethod = 'cash' | 'transfer' | 'debt'
+
+/** Money that left the till: a keg, ice, wages, rent */
+export type Expense = { id: string; label: string; amount: number; at: number }
 
 export type SaleLine = {
   itemId: string
@@ -43,6 +46,11 @@ export type Sale = {
   discount: number
   total: number
   method: PayMethod
+  /** Who owes it, for a bill put on the tab */
+  debtor?: string
+  /** When a tab was paid off, and how */
+  settledAt?: number
+  settledMethod?: 'cash' | 'transfer'
 }
 
 export type Keg = { id: string; sizeMl: number; pouredMl: number; tappedAt: number }
@@ -149,6 +157,13 @@ export type DayReport = {
   discount: number
   cash: number
   transfer: number
+  /** Bills put on the tab this day and not yet paid */
+  debt: number
+  /** Old tabs paid off this day */
+  collected: number
+  expenses: number
+  /** Takings minus what was spent */
+  profit: number
   beerLitres: number
   byCategory: Record<Category, number>
   top: { itemId: string; label: string; qty: number; amount: number }[]
@@ -160,8 +175,10 @@ export function dayReport(
   sales: readonly Sale[],
   day: string,
   menu: readonly MenuItem[],
+  expenses: readonly Expense[] = [],
+  startHour = 6,
 ): DayReport {
-  const today = sales.filter((sale) => businessDay(sale.closedAt) === day)
+  const today = sales.filter((sale) => businessDay(sale.closedAt, startHour) === day)
   const byCategory: Record<Category, number> = { beer: 0, food: 0, drink: 0, other: 0 }
   const items = new Map<string, { itemId: string; label: string; qty: number; amount: number }>()
   const byHour = Array.from({ length: 24 }, () => 0)
@@ -185,6 +202,9 @@ export function dayReport(
     }
   }
   const revenue = today.reduce((sum, sale) => sum + sale.total, 0)
+  const spent = expenses
+    .filter((expense) => businessDay(expense.at, startHour) === day)
+    .reduce((sum, expense) => sum + expense.amount, 0)
   return {
     revenue,
     bills: today.length,
@@ -194,6 +214,14 @@ export function dayReport(
     transfer: today
       .filter((sale) => sale.method === 'transfer')
       .reduce((sum, sale) => sum + sale.total, 0),
+    debt: today
+      .filter((sale) => sale.method === 'debt' && !sale.settledAt)
+      .reduce((sum, sale) => sum + sale.total, 0),
+    collected: sales
+      .filter((sale) => sale.settledAt && businessDay(sale.settledAt, startHour) === day)
+      .reduce((sum, sale) => sum + sale.total, 0),
+    expenses: spent,
+    profit: revenue - spent,
     beerLitres: Math.round(beerMl / 100) / 10,
     byCategory,
     top: [...items.values()].sort((a, b) => b.qty - a.qty).slice(0, 5),
@@ -202,6 +230,19 @@ export function dayReport(
 }
 
 /** Revenue for each of the last `days` business days, oldest first */
+/** Unpaid tabs grouped by who owes them, biggest first */
+export function openDebts(sales: readonly Sale[]) {
+  const people = new Map<string, { name: string; total: number; sales: Sale[] }>()
+  for (const sale of sales) {
+    if (sale.method !== 'debt' || sale.settledAt) continue
+    const name = sale.debtor?.trim() || '?'
+    const key = name.toLocaleLowerCase('vi')
+    const entry = people.get(key) ?? { name, total: 0, sales: [] }
+    people.set(key, { ...entry, total: entry.total + sale.total, sales: [...entry.sales, sale] })
+  }
+  return [...people.values()].sort((a, b) => b.total - a.total)
+}
+
 export function revenueByDay(sales: readonly Sale[], days: number, now = Date.now()) {
   const result: { day: string; revenue: number }[] = []
   for (let i = days - 1; i >= 0; i--) {

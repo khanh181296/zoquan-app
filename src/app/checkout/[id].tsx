@@ -1,17 +1,18 @@
 import * as Haptics from 'expo-haptics'
 import { Redirect, router, useLocalSearchParams } from 'expo-router'
 import { Minus, Plus, Share2 } from 'lucide-react-native'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Platform, Pressable, View } from 'react-native'
 
 import { toast } from '@/components/feedback'
 import { SubScreen } from '@/components/layout/sub-screen'
-import { Button, Icon, SegmentedControl, Text } from '@/components/ui'
+import { Button, Icon, Input, SegmentedControl, Text } from '@/components/ui'
 import {
   billSubtotal,
   billTotal,
   formatVnd,
   itemById,
+  openDebts,
   type PayMethod,
   splitEvenly,
   useLabels,
@@ -32,6 +33,9 @@ export default function CheckoutScreen() {
   const [percent, setPercent] = useState(0)
   const [people, setPeople] = useState(1)
   const [method, setMethod] = useState<PayMethod>('cash')
+  const [debtor, setDebtor] = useState('')
+  const sales = usePub((state) => state.sales)
+  const regulars = useMemo(() => openDebts(sales).map((person) => person.name), [sales])
   if (!id || !table || !bill) return <Redirect href="/" />
 
   const name = tableLabel(table)
@@ -63,10 +67,18 @@ export default function CheckoutScreen() {
   }
 
   const pay = () => {
-    const sale = usePub.getState().checkout(id, { percent, method }, itemLabel, name)
+    const sale = usePub.getState().checkout(id, { percent, method, debtor }, itemLabel, name)
     if (!sale) return
     if (Platform.OS !== 'web')
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+    if (method === 'debt') {
+      playEffect('add')
+      toast.success(
+        t('checkout.debted', { amount: formatVnd(sale.total), name: sale.debtor ?? name }),
+      )
+      router.dismissTo('/')
+      return
+    }
     playEffect('kaching')
     setTimeout(() => playEffect('cheers'), 450)
     toast.success(t('checkout.paid', { amount: formatVnd(sale.total), name }))
@@ -80,7 +92,11 @@ export default function CheckoutScreen() {
         <View className="gap-2 border-t border-border px-5 pb-6 pt-3">
           <Button
             size="lg"
-            label={t('checkout.confirm', { amount: formatVnd(total) })}
+            label={
+              method === 'debt'
+                ? t('checkout.debtConfirm', { amount: formatVnd(total) })
+                : t('checkout.confirm', { amount: formatVnd(total) })
+            }
             onPress={pay}
             testID="pay"
           />
@@ -142,9 +158,41 @@ export default function CheckoutScreen() {
           options={[
             { value: 'cash', label: t('checkout.cash') },
             { value: 'transfer', label: t('checkout.transfer') },
+            { value: 'debt', label: t('checkout.debt') },
           ]}
         />
       </View>
+
+      {method === 'debt' && (
+        <View className="gap-2">
+          <Input
+            label={t('checkout.debtor')}
+            hint={t('checkout.debtorHint')}
+            value={debtor}
+            onChangeText={setDebtor}
+            placeholder={name}
+            maxLength={40}
+            testID="debtor"
+          />
+          {regulars.length > 0 && (
+            <View className="flex-row flex-wrap gap-2">
+              {regulars.slice(0, 8).map((person) => (
+                <Pressable
+                  key={person}
+                  accessibilityRole="button"
+                  onPress={() => setDebtor(person)}
+                  className={cn(
+                    'rounded-full border px-3 py-1.5',
+                    debtor === person ? 'border-primary bg-secondary' : 'border-border bg-muted',
+                  )}
+                >
+                  <Text className="font-sans-semibold text-sm">{person}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+        </View>
+      )}
 
       <View className="flex-row items-center gap-3 rounded-2xl bg-muted p-3">
         <Text variant="label" className="flex-1">

@@ -10,6 +10,7 @@ import {
   DEFAULT_MENU,
   DEFAULT_TABLES,
   draughtMl,
+  type Expense,
   itemById,
   type Keg,
   type MenuItem,
@@ -37,19 +38,24 @@ type PubState = {
   open: Record<string, OpenBill>
   sales: Sale[]
   keg: Keg | null
+  expenses: Expense[]
   settings: PubSettings
   /** Labels resolved by the screen, so sales keep the name the item had when it was sold */
   order: (tableId: string, itemId: string, delta: number, now?: number) => { kegLow: boolean }
   clearTable: (tableId: string) => void
-  moveTable: (from: string, to: string) => boolean
+  /** Moves a bill, or joins it onto a table that is already sitting */
+  moveTable: (from: string, to: string) => 'moved' | 'merged' | false
   checkout: (
     tableId: string,
-    payment: { percent?: number; amount?: number; method: PayMethod },
+    payment: { percent?: number; amount?: number; method: PayMethod; debtor?: string },
     label: (item: MenuItem) => string,
     tableName: string,
     now?: number,
   ) => Sale | null
   removeSale: (id: string) => void
+  settleDebt: (ids: string[], method: 'cash' | 'transfer', now?: number) => void
+  addExpense: (label: string, amount: number, now?: number) => void
+  removeExpense: (id: string) => void
   tapKeg: (sizeMl: number, now?: number) => void
   adjustKeg: (leftMl: number) => void
   saveItem: (item: Omit<MenuItem, 'id'> & { id?: string }) => string
@@ -74,6 +80,7 @@ export const usePub = create<PubState>()(
       open: {},
       sales: [],
       keg: null,
+      expenses: [],
       settings: DEFAULT_SETTINGS,
 
       order: (tableId, itemId, delta, now = Date.now()) => {
@@ -117,11 +124,26 @@ export const usePub = create<PubState>()(
 
       moveTable: (from, to) => {
         const { open } = get()
-        if (!open[from] || open[to]) return false
-        const nextOpen = { ...open, [to]: { ...open[from]!, tableId: to } }
+        const source = open[from]
+        if (!source || from === to) return false
+        const target = open[to]
+        const lines = target ? [...target.lines] : []
+        for (const line of source.lines) {
+          const index = lines.findIndex((existing) => existing.itemId === line.itemId)
+          if (index >= 0) lines[index] = { ...lines[index]!, qty: lines[index]!.qty + line.qty }
+          else lines.push(line)
+        }
+        const nextOpen = {
+          ...open,
+          [to]: {
+            tableId: to,
+            openedAt: Math.min(source.openedAt, target?.openedAt ?? source.openedAt),
+            lines,
+          },
+        }
         delete nextOpen[from]
         set({ open: nextOpen })
-        return true
+        return target ? 'merged' : 'moved'
       },
 
       checkout: (tableId, payment, label, tableName, now = Date.now()) => {
@@ -152,16 +174,47 @@ export const usePub = create<PubState>()(
           discount: subtotal - billTotal(subtotal, payment),
           total: billTotal(subtotal, payment),
           method: payment.method,
+          ...(payment.method === 'debt' ? { debtor: payment.debtor?.trim() || tableName } : {}),
         }
         const nextOpen = { ...open }
         delete nextOpen[tableId]
         // Keep a year of sales; older ones are only needed for the long view
         const cutoff = now - 400 * 86_400_000
-        set({ open: nextOpen, sales: [...sales.filter((s) => s.closedAt >= cutoff), sale] })
+        set({
+          open: nextOpen,
+          sales: [
+            // An unpaid tab is never dropped, however old
+            ...sales.filter((s) => s.closedAt >= cutoff || (s.method === 'debt' && !s.settledAt)),
+            sale,
+          ],
+        })
         return sale
       },
 
       removeSale: (id) => set({ sales: get().sales.filter((sale) => sale.id !== id) }),
+
+      settleDebt: (ids, method, now = Date.now()) =>
+        set({
+          sales: get().sales.map((sale) =>
+            ids.includes(sale.id) && sale.method === 'debt' && !sale.settledAt
+              ? { ...sale, settledAt: now, settledMethod: method }
+              : sale,
+          ),
+        }),
+
+      addExpense: (label, amount, now = Date.now()) => {
+        if (!label.trim() || amount <= 0) return
+        const cutoff = now - 400 * 86_400_000
+        set({
+          expenses: [
+            ...get().expenses.filter((expense) => expense.at >= cutoff),
+            { id: newId('e', now), label: label.trim(), amount: Math.round(amount), at: now },
+          ],
+        })
+      },
+
+      removeExpense: (id) =>
+        set({ expenses: get().expenses.filter((expense) => expense.id !== id) }),
 
       tapKeg: (sizeMl, now = Date.now()) =>
         set({ keg: { id: newId('k', now), sizeMl, pouredMl: 0, tappedAt: now } }),
@@ -224,7 +277,7 @@ export const usePub = create<PubState>()(
     }),
     {
       name: 'pub',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => zustandStorage),
       migrate: (persisted) => {
         const state = persisted as PubState
@@ -234,6 +287,8 @@ export const usePub = create<PubState>()(
         }
         return {
           ...state,
+          expenses: state.expenses ?? [],
+          settings: { ...DEFAULT_SETTINGS, ...state.settings },
           menu: state.menu?.map((item) => {
             const swap = item.preset ? fixed[item.preset] : undefined
             return swap && item.emoji === swap[0] ? { ...item, emoji: swap[1] } : item

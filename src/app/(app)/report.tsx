@@ -1,14 +1,16 @@
-import { useFocusEffect } from 'expo-router'
+import { router, useFocusEffect } from 'expo-router'
+import { ChevronRight } from 'lucide-react-native'
 import { useCallback, useMemo, useState } from 'react'
 import { Pressable, ScrollView, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { dialog } from '@/components/feedback'
-import { Text } from '@/components/ui'
+import { Icon, Text } from '@/components/ui'
 import {
   businessDay,
   dayReport,
   formatVnd,
+  openDebts,
   revenueByDay,
   shortVnd,
   useLabels,
@@ -35,11 +37,17 @@ export default function ReportScreen() {
   const sales = usePub((state) => state.sales)
   const menu = usePub((state) => state.menu)
   const dayStart = usePub((state) => state.settings.dayStartHour)
+  const expenses = usePub((state) => state.expenses)
   // Re-read the clock each time the tab is opened, so a new business day shows up
   const [now, setNow] = useState(() => Date.now())
   useFocusEffect(useCallback(() => setNow(Date.now()), []))
   const today = businessDay(now, dayStart)
-  const report = useMemo(() => dayReport(sales, today, menu), [sales, today, menu])
+  const report = useMemo(
+    () => dayReport(sales, today, menu, expenses, dayStart),
+    [sales, today, menu, expenses, dayStart],
+  )
+  const debts = useMemo(() => openDebts(sales), [sales])
+  const owed = debts.reduce((sum, person) => sum + person.total, 0)
   const week = useMemo(() => revenueByDay(sales, 7, now), [sales, now])
   const best = Math.max(1, ...week.map((day) => day.revenue))
   const todaySales = sales
@@ -76,6 +84,59 @@ export default function ReportScreen() {
           <Text className="font-sans-semibold text-foam/85">
             {t('report.bills', { count: report.bills })}
           </Text>
+          {report.expenses > 0 && (
+            <Text
+              testID="report-profit"
+              className={`mt-1 font-sans-bold ${report.profit >= 0 ? 'text-foam' : 'text-lantern'}`}
+            >
+              {report.profit >= 0 ? t('report.profit') : t('report.loss')}:{' '}
+              {formatVnd(report.profit)}
+            </Text>
+          )}
+        </View>
+
+        <View className="flex-row gap-2.5">
+          <Pressable
+            accessibilityRole="button"
+            testID="open-expenses"
+            onPress={() => router.push('/expenses')}
+            className="flex-1 gap-0.5 rounded-2xl border border-border bg-card p-3 active:opacity-70"
+          >
+            <View className="flex-row items-center justify-between">
+              <Text variant="caption" tone="muted">
+                {t('report.expenses')}
+              </Text>
+              <Icon as={ChevronRight} size={14} color="muted-foreground" />
+            </View>
+            <Text className="font-sans-black text-lg" numberOfLines={1} adjustsFontSizeToFit>
+              {formatVnd(report.expenses)}
+            </Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            testID="open-debts"
+            onPress={() => router.push('/debts')}
+            className="flex-1 gap-0.5 rounded-2xl border border-border bg-card p-3 active:opacity-70"
+          >
+            <View className="flex-row items-center justify-between">
+              <Text variant="caption" tone="muted">
+                {t('report.debts')}
+              </Text>
+              <Icon as={ChevronRight} size={14} color="muted-foreground" />
+            </View>
+            <Text
+              className={`font-sans-black text-lg ${owed ? 'text-lantern' : ''}`}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              {formatVnd(owed)}
+            </Text>
+            {debts.length > 0 && (
+              <Text variant="caption" tone="muted" numberOfLines={1}>
+                {t('debts.bills', { count: debts.reduce((n, p) => n + p.sales.length, 0) })}
+              </Text>
+            )}
+          </Pressable>
         </View>
 
         {report.bills === 0 ? (
@@ -89,6 +150,10 @@ export default function ReportScreen() {
               <Stat label={t('report.beer')} value={t('report.litres', { l: report.beerLitres })} />
               <Stat label={t('report.cash')} value={formatVnd(report.cash)} />
               <Stat label={t('report.transfer')} value={formatVnd(report.transfer)} />
+              {report.debt > 0 && <Stat label={t('report.debt')} value={formatVnd(report.debt)} />}
+              {report.collected > 0 && (
+                <Stat label={t('report.collected')} value={formatVnd(report.collected)} />
+              )}
               {report.discount > 0 && (
                 <Stat label={t('report.discount')} value={formatVnd(report.discount)} />
               )}
@@ -157,7 +222,12 @@ export default function ReportScreen() {
                       hour: '2-digit',
                       minute: '2-digit',
                     })}{' '}
-                    · {sale.method === 'cash' ? t('checkout.cash') : t('checkout.transfer')}
+                    ·{' '}
+                    {sale.method === 'debt'
+                      ? `${t('checkout.debt')} · ${sale.debtor ?? ''}`
+                      : sale.method === 'cash'
+                        ? t('checkout.cash')
+                        : t('checkout.transfer')}
                   </Text>
                 </View>
                 <Text className="font-sans-black text-primary">{formatVnd(sale.total)}</Text>

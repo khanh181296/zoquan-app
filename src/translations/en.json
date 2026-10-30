@@ -170,7 +170,12 @@
     "clearMessage": "Everything ordered is removed and the draught beer goes back on the keg.",
     "sitting": "Sitting {{time}}",
     "remove": "One less {{name}}",
-    "add": "One more {{name}}"
+    "add": "One more {{name}}",
+    "merge": "Join onto {{name}}",
+    "merged": "Joined onto {{name}}",
+    "mergeConfirm": "Join {{from}} onto {{to}}?",
+    "mergeMessage": "Both tables’ orders become one bill.",
+    "sittingTag": "sitting"
   },
   "checkout": {
     "title": "Check out · {{name}}",
@@ -189,7 +194,12 @@
     "share": "Send the bill",
     "paid": "Received {{amount}} · {{name}}",
     "billTitle": "BILL · {{name}}",
-    "billFooter": "Thank you! Dzô! 🍻"
+    "billFooter": "Thank you! Dzô! 🍻",
+    "debt": "On the tab",
+    "debtor": "Who owes it?",
+    "debtorHint": "A regular’s name or phone number",
+    "debtConfirm": "Put {{amount}} on the tab",
+    "debted": "{{amount}} on {{name}}’s tab"
   },
   "keg": {
     "title": "Bia hơi keg",
@@ -224,7 +234,14 @@
     "history": "Today’s bills",
     "deleteSale": "Delete this bill?",
     "deleteSaleMessage": "Today’s takings go down by its amount.",
-    "sold": "×{{count}}"
+    "sold": "×{{count}}",
+    "debt": "On tabs",
+    "collected": "Tabs paid",
+    "expenses": "Costs",
+    "profit": "Profit today",
+    "loss": "Loss today",
+    "debts": "Tabs",
+    "owing": "{{count}} people owe {{amount}}"
   },
   "menu": {
     "title": "Menu",
@@ -272,5 +289,40 @@
   "share": {
     "copied": "Bill copied, paste it to send",
     "failed": "Couldn’t share"
+  },
+  "debts": {
+    "title": "Tabs",
+    "row": "Tabs",
+    "empty": "Nobody owes anything. Choose “On the tab” at checkout to start one.",
+    "total": "Owed in all",
+    "bills_one": "{{count}} bill",
+    "bills_other": "{{count}} bills",
+    "payCash": "Paid cash",
+    "payTransfer": "Transfer",
+    "paid": "{{name}} paid {{amount}}",
+    "confirm": "{{name}} pays off {{amount}}?",
+    "since": "Since {{date}}"
+  },
+  "expenses": {
+    "title": "Today’s costs",
+    "row": "Costs",
+    "label": "What for",
+    "amount": "Amount (₫)",
+    "add": "Add cost",
+    "empty": "No costs yet today.",
+    "invalid": "Enter what it was for and the amount",
+    "delete": "Delete this cost?",
+    "quick": "Common",
+    "presets": {
+      "keg": "Beer keg",
+      "ice": "Ice",
+      "veg": "Herbs and spices",
+      "food": "Raw food",
+      "charcoal": "Charcoal",
+      "wage": "Staff wages",
+      "power": "Power and water",
+      "rent": "Rent",
+      "gas": "Gas"
+    }
   }
 }

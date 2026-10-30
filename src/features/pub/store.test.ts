@@ -4,6 +4,7 @@ const reset = () =>
   usePub.setState({
     open: {},
     sales: [],
+    expenses: [],
     keg: { id: 'k', sizeMl: 30000, pouredMl: 22000, tappedAt: 0 },
     settings: DEFAULT_SETTINGS,
   })
@@ -58,13 +59,42 @@ describe('pub store', () => {
     expect(usePub.getState().sales).toHaveLength(1)
   })
 
-  it('moves a bill to a free table only', () => {
+  it('moves a bill to a free table, or joins it onto a sitting one', () => {
     const { order, moveTable } = usePub.getState()
-    order('t1', 'glass', 1)
+    order('t1', 'glass', 2)
     order('t2', 'glass', 1)
-    expect(moveTable('t1', 't2')).toBe(false)
-    expect(moveTable('t1', 't5')).toBe(true)
+    order('t2', 'peanuts', 1)
+    expect(moveTable('t1', 't1')).toBe(false)
+    expect(moveTable('t1', 't5')).toBe('moved')
     expect(usePub.getState().open.t5).toBeDefined()
+    expect(moveTable('t5', 't2')).toBe('merged')
+    const { open } = usePub.getState()
+    expect(open.t5).toBeUndefined()
+    expect(open.t2!.lines).toEqual([
+      { itemId: 'glass', qty: 3 },
+      { itemId: 'peanuts', qty: 1 },
+    ])
+  })
+
+  it('puts a bill on the tab and settles it later', () => {
+    const { order, checkout, settleDebt } = usePub.getState()
+    order('t4', 'jug', 1)
+    const sale = checkout('t4', { method: 'debt', debtor: ' Anh Tuấn ' }, () => 'x', 'Bàn 4')!
+    expect(sale.debtor).toBe('Anh Tuấn')
+    settleDebt([sale.id], 'transfer', 123)
+    const settled = usePub.getState().sales.find((item) => item.id === sale.id)!
+    expect(settled.settledAt).toBe(123)
+    expect(settled.settledMethod).toBe('transfer')
+  })
+
+  it('records and removes expenses, ignoring empty ones', () => {
+    const { addExpense, removeExpense } = usePub.getState()
+    addExpense('', 1000)
+    addExpense('Đá', 0)
+    addExpense('Đá cây', 50000)
+    expect(usePub.getState().expenses).toHaveLength(1)
+    removeExpense(usePub.getState().expenses[0]!.id)
+    expect(usePub.getState().expenses).toHaveLength(0)
   })
 
   it('hides a menu item still on a table instead of deleting it', () => {

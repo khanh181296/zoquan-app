@@ -67,11 +67,22 @@ export default function TableScreen() {
     router.back()
   }
 
-  const moveTo = (to: string) => {
+  const moveTo = async (to: string) => {
     moveRef.current?.dismiss()
-    if (!usePub.getState().moveTable(id, to)) return
     const target = tables.find((item) => item.id === to)
-    toast.success(t('order.moved', { name: tableLabel(target) }))
+    if (open[to]) {
+      const ok = await dialog.confirm({
+        title: t('order.mergeConfirm', { from: name, to: tableLabel(target) }),
+        message: t('order.mergeMessage'),
+        confirmLabel: t('order.merge', { name: tableLabel(target) }),
+      })
+      if (!ok) return
+    }
+    const result = usePub.getState().moveTable(id, to)
+    if (!result) return
+    toast.success(
+      t(result === 'merged' ? 'order.merged' : 'order.moved', { name: tableLabel(target) }),
+    )
     router.replace({ pathname: '/table/[id]', params: { id: to } })
   }
 
@@ -237,15 +248,21 @@ export default function TableScreen() {
       <Sheet ref={moveRef} title={t('order.moveTo')}>
         <View className="flex-row flex-wrap gap-2 px-4 pb-2">
           {tables
-            .filter((item) => item.id !== id && !open[item.id])
+            .filter((item) => item.id !== id)
             .map((item) => (
               <Pressable
                 key={item.id}
                 accessibilityRole="button"
-                onPress={() => moveTo(item.id)}
-                className="rounded-full border border-border bg-muted px-4 py-2 active:opacity-70"
+                onPress={() => void moveTo(item.id)}
+                className={cn(
+                  'rounded-full border px-4 py-2 active:opacity-70',
+                  open[item.id] ? 'border-beer bg-secondary' : 'border-border bg-muted',
+                )}
               >
-                <Text className="font-sans-semibold">{tableLabel(item)}</Text>
+                <Text className="font-sans-semibold">
+                  {tableLabel(item)}
+                  {open[item.id] ? ` · ${t('order.sittingTag')}` : ''}
+                </Text>
               </Pressable>
             ))}
         </View>

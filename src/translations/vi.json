@@ -170,7 +170,12 @@
     "clearMessage": "Các món đã gọi sẽ bị xoá và bia hơi được trả lại bom.",
     "sitting": "Ngồi {{time}}",
     "remove": "Bớt 1 {{name}}",
-    "add": "Thêm 1 {{name}}"
+    "add": "Thêm 1 {{name}}",
+    "merge": "Ghép vào {{name}}",
+    "merged": "Đã ghép vào {{name}}",
+    "mergeConfirm": "Ghép {{from}} vào {{to}}?",
+    "mergeMessage": "Các món của hai bàn gộp thành một hoá đơn.",
+    "sittingTag": "đang ngồi"
   },
   "checkout": {
     "title": "Tính tiền · {{name}}",
@@ -189,7 +194,12 @@
     "share": "Gửi hoá đơn",
     "paid": "Đã thu {{amount}} · {{name}}",
     "billTitle": "HOÁ ĐƠN · {{name}}",
-    "billFooter": "Cảm ơn quý khách! Dzô! 🍻"
+    "billFooter": "Cảm ơn quý khách! Dzô! 🍻",
+    "debt": "Ghi nợ",
+    "debtor": "Ai nợ?",
+    "debtorHint": "Tên hoặc số điện thoại khách quen",
+    "debtConfirm": "Ghi nợ {{amount}}",
+    "debted": "Đã ghi nợ {{amount}} cho {{name}}"
   },
   "keg": {
     "title": "Bom bia hơi",
@@ -224,7 +234,14 @@
     "history": "Hoá đơn hôm nay",
     "deleteSale": "Xoá hoá đơn này?",
     "deleteSaleMessage": "Doanh thu hôm nay sẽ trừ đi số tiền của hoá đơn.",
-    "sold": "×{{count}}"
+    "sold": "×{{count}}",
+    "debt": "Ghi nợ",
+    "collected": "Thu nợ cũ",
+    "expenses": "Chi phí",
+    "profit": "Lãi hôm nay",
+    "loss": "Lỗ hôm nay",
+    "debts": "Sổ nợ",
+    "owing": "{{count}} người đang nợ {{amount}}"
   },
   "menu": {
     "title": "Thực đơn",
@@ -272,5 +289,40 @@
   "share": {
     "copied": "Đã chép hoá đơn, dán vào Zalo để gửi",
     "failed": "Không gửi được"
+  },
+  "debts": {
+    "title": "Sổ nợ",
+    "row": "Sổ nợ",
+    "empty": "Không ai nợ. Ghi nợ khi tính tiền bằng cách chọn “Ghi nợ”.",
+    "total": "Tổng đang nợ",
+    "bills_one": "{{count}} hoá đơn",
+    "bills_other": "{{count}} hoá đơn",
+    "payCash": "Trả tiền mặt",
+    "payTransfer": "Chuyển khoản",
+    "paid": "{{name}} đã trả {{amount}}",
+    "confirm": "{{name}} trả hết {{amount}}?",
+    "since": "Từ {{date}}"
+  },
+  "expenses": {
+    "title": "Chi phí hôm nay",
+    "row": "Chi phí",
+    "label": "Khoản chi",
+    "amount": "Số tiền (₫)",
+    "add": "Thêm khoản chi",
+    "empty": "Chưa có khoản chi nào hôm nay.",
+    "invalid": "Nhập khoản chi và số tiền",
+    "delete": "Xoá khoản chi này?",
+    "quick": "Hay chi",
+    "presets": {
+      "keg": "Nhập bom bia",
+      "ice": "Đá",
+      "veg": "Rau, gia vị",
+      "food": "Đồ nhậu sống",
+      "charcoal": "Than",
+      "wage": "Lương nhân viên",
+      "power": "Điện nước",
+      "rent": "Tiền mặt bằng",
+      "gas": "Ga"
+    }
   }
 }

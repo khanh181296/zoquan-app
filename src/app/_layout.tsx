@@ -101,6 +101,8 @@ function RootLayout() {
         <Stack.Screen name="table/[id]" />
         <Stack.Screen name="checkout/[id]" />
         <Stack.Screen name="item" />
+        <Stack.Screen name="debts" />
+        <Stack.Screen name="expenses" />
         <Stack.Screen name="about" />
         <Stack.Screen name="licenses" />
         <Stack.Screen name="feedback" />

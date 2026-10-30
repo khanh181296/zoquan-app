@@ -7,6 +7,7 @@ import {
   DEFAULT_MENU,
   draughtMl,
   glassesLeft,
+  openDebts,
   revenueByDay,
   type Sale,
   shortVnd,
@@ -105,5 +106,19 @@ describe('reports', () => {
     const days = revenueByDay([sale('2026-10-30T18:00:00', 80000)], 7, now)
     expect(days).toHaveLength(7)
     expect(days.at(-1)).toEqual({ day: '2026-10-30', revenue: 80000 })
+  })
+})
+
+describe('openDebts', () => {
+  it('groups unpaid tabs by person, ignoring paid ones', () => {
+    const base = { openedAt: 0, closedAt: 0, lines: [], subtotal: 0, discount: 0 }
+    const debts = openDebts([
+      { ...base, id: 'a', table: 'B1', total: 100, method: 'debt', debtor: 'Tuấn' },
+      { ...base, id: 'b', table: 'B2', total: 50, method: 'debt', debtor: 'tuấn' },
+      { ...base, id: 'c', table: 'B3', total: 500, method: 'debt', debtor: 'Hùng', settledAt: 1 },
+      { ...base, id: 'd', table: 'B4', total: 70, method: 'cash' },
+    ])
+    expect(debts).toHaveLength(1)
+    expect(debts[0]).toMatchObject({ name: 'Tuấn', total: 150 })
   })
 })
