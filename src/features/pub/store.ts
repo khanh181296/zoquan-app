@@ -218,6 +218,24 @@ export const usePub = create<PubState>()(
 
       setSettings: (settings) => set({ settings: { ...get().settings, ...settings } }),
     }),
-    { name: 'pub', storage: createJSONStorage(() => zustandStorage) },
+    {
+      name: 'pub',
+      version: 1,
+      storage: createJSONStorage(() => zustandStorage),
+      migrate: (persisted) => {
+        const state = persisted as PubState
+        const fixed: Record<string, [string, string]> = {
+          snails: ['🐌', '🐚'],
+          icedTea: ['🧊', '🍵'],
+        }
+        return {
+          ...state,
+          menu: state.menu?.map((item) => {
+            const swap = item.preset ? fixed[item.preset] : undefined
+            return swap && item.emoji === swap[0] ? { ...item, emoji: swap[1] } : item
+          }),
+        }
+      },
+    },
   ),
 )

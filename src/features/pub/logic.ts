@@ -63,10 +63,10 @@ export const DEFAULT_MENU: readonly MenuItem[] = [
   { id: 'squid', preset: 'squid', emoji: '🦑', price: 120000, category: 'food' },
   { id: 'corn', preset: 'corn', emoji: '🌽', price: 40000, category: 'food' },
   { id: 'fries', preset: 'fries', emoji: '🍟', price: 40000, category: 'food' },
-  { id: 'snails', preset: 'snails', emoji: '🐌', price: 60000, category: 'food' },
+  { id: 'snails', preset: 'snails', emoji: '🐚', price: 60000, category: 'food' },
   { id: 'cucumber', preset: 'cucumber', emoji: '🥒', price: 15000, category: 'food' },
   { id: 'chicken', preset: 'chicken', emoji: '🍗', price: 90000, category: 'food' },
-  { id: 'iced-tea', preset: 'icedTea', emoji: '🧊', price: 5000, category: 'drink' },
+  { id: 'iced-tea', preset: 'icedTea', emoji: '🍵', price: 5000, category: 'drink' },
   { id: 'soda', preset: 'soda', emoji: '🥤', price: 15000, category: 'drink' },
   { id: 'water', preset: 'water', emoji: '💧', price: 10000, category: 'drink' },
 ]
