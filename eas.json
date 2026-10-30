@@ -15,7 +15,8 @@
       "env": {
         "APP_ENV": "development",
         "EXPO_NO_DOTENV": "1",
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+        "EAS_PROJECT_ID": "b94ae6ca-99cf-4035-9e06-9c50b487e85e"
       },
       "ios": {
         "simulator": true
@@ -29,7 +30,8 @@
         "APP_ENV": "staging",
         "EXPO_NO_DOTENV": "1",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true",
-        "SUPPORT_EMAIL": "duckhanh181296@gmail.com"
+        "SUPPORT_EMAIL": "duckhanh181296@gmail.com",
+        "EAS_PROJECT_ID": "b94ae6ca-99cf-4035-9e06-9c50b487e85e"
       },
       "android": {
         "buildType": "apk"
@@ -43,7 +45,8 @@
         "APP_ENV": "production",
         "EXPO_NO_DOTENV": "1",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true",
-        "SUPPORT_EMAIL": "duckhanh181296@gmail.com"
+        "SUPPORT_EMAIL": "duckhanh181296@gmail.com",
+        "EAS_PROJECT_ID": "b94ae6ca-99cf-4035-9e06-9c50b487e85e"
       }
     },
     "e2e": {
