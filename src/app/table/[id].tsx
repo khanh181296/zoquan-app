@@ -162,6 +162,16 @@ export default function TableScreen() {
             </Pressable>
           )
         })}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('menu.addNew')}
+          testID="order-new-item"
+          onPress={() => router.push({ pathname: '/item', params: { category, table: id } })}
+          className="w-[48.5%] items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-primary/60 p-3 active:scale-95"
+        >
+          <Icon as={Plus} size={26} color="primary" />
+          <Text className="font-sans-bold text-sm text-primary">{t('menu.addNew')}</Text>
+        </Pressable>
       </ScrollView>
 
       <View className="gap-2 rounded-t-3xl border-t border-border bg-card px-4 pb-6 pt-3">

@@ -52,7 +52,7 @@ type PubState = {
   removeSale: (id: string) => void
   tapKeg: (sizeMl: number, now?: number) => void
   adjustKeg: (leftMl: number) => void
-  saveItem: (item: Omit<MenuItem, 'id'> & { id?: string }) => void
+  saveItem: (item: Omit<MenuItem, 'id'> & { id?: string }) => string
   deleteItem: (id: string) => void
   setTableCount: (count: number) => void
   renameTable: (id: string, name: string) => void
@@ -174,13 +174,17 @@ export const usePub = create<PubState>()(
 
       saveItem: ({ id, ...item }) => {
         const { menu } = get()
-        if (id && menu.some((existing) => existing.id === id))
+        if (id && menu.some((existing) => existing.id === id)) {
           set({
             menu: menu.map((existing) =>
               existing.id === id ? { ...existing, ...item, id } : existing,
             ),
           })
-        else set({ menu: [...menu, { ...item, id: newId('m') }] })
+          return id
+        }
+        const created = newId('m')
+        set({ menu: [...menu, { ...item, id: created }] })
+        return created
       },
 
       // A sold item may still sit on an open table; it is hidden rather than removed while it does

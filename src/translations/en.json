@@ -145,7 +145,8 @@
   "categories": {
     "beer": "Beer",
     "food": "Snacks",
-    "drink": "Drinks"
+    "drink": "Drinks",
+    "other": "Other"
   },
   "tables": {
     "title": "Tables",
@@ -240,7 +241,12 @@
     "hidden": "Hidden",
     "invalid": "Enter a name and a price above 0",
     "show": "Show again",
-    "hide": "Hide from the menu"
+    "hide": "Hide from the menu",
+    "customEmoji": "Or type any other icon",
+    "duplicate": "There is already an item with this name",
+    "addNew": "New item",
+    "addedToTable": "{{name}} added to {{table}}",
+    "emptyCategory": "Nothing here yet. Tap “New item” to add one."
   },
   "pubSettings": {
     "title": "Your place",

@@ -145,7 +145,8 @@
   "categories": {
     "beer": "Bia",
     "food": "Đồ nhậu",
-    "drink": "Nước"
+    "drink": "Nước",
+    "other": "Khác"
   },
   "tables": {
     "title": "Sơ đồ bàn",
@@ -240,7 +241,12 @@
     "hidden": "Đang ẩn",
     "invalid": "Nhập tên món và giá lớn hơn 0",
     "show": "Hiện lại",
-    "hide": "Ẩn khỏi thực đơn"
+    "hide": "Ẩn khỏi thực đơn",
+    "customEmoji": "Hoặc gõ biểu tượng khác",
+    "duplicate": "Đã có món tên này trong thực đơn",
+    "addNew": "Món mới",
+    "addedToTable": "Đã thêm {{name}} vào {{table}}",
+    "emptyCategory": "Chưa có món nào. Bấm “Món mới” để thêm."
   },
   "pubSettings": {
     "title": "Quán",

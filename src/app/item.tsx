@@ -44,19 +44,26 @@ const EMOJIS = [
   '🥤',
   '💧',
   '🍵',
+  '🍽️',
 ]
 
 const digits = (text: string) => Number(text.replace(/\D/g, '')) || 0
 
 /** Add or edit a menu item: name, icon, price, type and how much it pours from the keg */
 export default function ItemScreen() {
-  const { id } = useLocalSearchParams<{ id?: string }>()
-  const { t, itemLabel } = useLabels()
+  const params = useLocalSearchParams<{ id?: string; category?: Category; table?: string }>()
+  const { id } = params
+  const { t, itemLabel, tableLabel } = useLabels()
   const existing = usePub((state) => state.menu.find((item) => item.id === id))
+  const menu = usePub((state) => state.menu)
+  const table = usePub((state) => state.tables.find((item) => item.id === params.table))
   const [name, setName] = useState(existing ? itemLabel(existing) : '')
-  const [emoji, setEmoji] = useState(existing?.emoji ?? '🍺')
+  const [emoji, setEmoji] = useState(existing?.emoji ?? '🍽️')
   const [price, setPrice] = useState(existing ? String(existing.price) : '')
-  const [category, setCategory] = useState<Category>(existing?.category ?? 'beer')
+  const [category, setCategory] = useState<Category>(
+    existing?.category ??
+      (params.category && CATEGORIES.includes(params.category) ? params.category : 'food'),
+  )
   const [kegMl, setKegMl] = useState(existing?.kegMl ? String(existing.kegMl) : '0')
   const [error, setError] = useState<string>()
 
@@ -66,9 +73,18 @@ export default function ItemScreen() {
       setError(t('menu.invalid'))
       return
     }
+    const key = name.trim().toLocaleLowerCase('vi')
+    if (
+      menu.some(
+        (item) => item.id !== existing?.id && itemLabel(item).toLocaleLowerCase('vi') === key,
+      )
+    ) {
+      setError(t('menu.duplicate'))
+      return
+    }
     // A default dish keeps following the language until its name is actually changed
     const renamed = !existing?.preset || name.trim() !== itemLabel(existing)
-    usePub.getState().saveItem({
+    const savedId = usePub.getState().saveItem({
       id: existing?.id,
       preset: existing?.preset,
       name: renamed ? name.trim() : undefined,
@@ -79,6 +95,11 @@ export default function ItemScreen() {
       hidden: existing?.hidden,
     })
     playEffect('add')
+    // Added while serving a table: it goes straight onto that table's bill
+    if (!existing && table) {
+      usePub.getState().order(table.id, savedId, 1)
+      toast.success(t('menu.addedToTable', { name: name.trim(), table: tableLabel(table) }))
+    }
     router.back()
   }
 
@@ -166,6 +187,14 @@ export default function ItemScreen() {
             </Pressable>
           ))}
         </View>
+        <Input
+          label={t('menu.customEmoji')}
+          value={EMOJIS.includes(emoji) ? '' : emoji}
+          onChangeText={(value) => setEmoji(value.trim() || '🍽️')}
+          maxLength={8}
+          placeholder="🍽️"
+          testID="item-emoji"
+        />
       </View>
       {existing ? (
         <View className="gap-2">

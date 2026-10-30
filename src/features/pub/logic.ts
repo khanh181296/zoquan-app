@@ -1,7 +1,7 @@
 /** Everything a bia hơi place sells, its tables, open bills, kegs and the day's takings */
 
-export type Category = 'beer' | 'food' | 'drink'
-export const CATEGORIES: readonly Category[] = ['beer', 'food', 'drink']
+export type Category = 'beer' | 'food' | 'drink' | 'other'
+export const CATEGORIES: readonly Category[] = ['beer', 'food', 'drink', 'other']
 
 export type MenuItem = {
   id: string
@@ -162,7 +162,7 @@ export function dayReport(
   menu: readonly MenuItem[],
 ): DayReport {
   const today = sales.filter((sale) => businessDay(sale.closedAt) === day)
-  const byCategory: Record<Category, number> = { beer: 0, food: 0, drink: 0 }
+  const byCategory: Record<Category, number> = { beer: 0, food: 0, drink: 0, other: 0 }
   const items = new Map<string, { itemId: string; label: string; qty: number; amount: number }>()
   const byHour = Array.from({ length: 24 }, () => 0)
   let beerMl = 0
