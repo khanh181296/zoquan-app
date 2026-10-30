@@ -12,7 +12,7 @@ import { Text } from './text'
 const buttonVariants = tv({
   slots: {
     container: 'flex-row items-center justify-center gap-2 rounded-full active:opacity-80',
-    label: 'font-nunito-bold',
+    label: 'font-sans-bold',
   },
   variants: {
     variant: {

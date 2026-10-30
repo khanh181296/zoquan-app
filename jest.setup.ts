@@ -87,6 +87,9 @@ jest.mock('@/lib/reminders', () => ({
   disableReminders: jest.fn(async () => {}),
   onReminderOpened: jest.fn(() => () => {}),
   dailyReminders: jest.fn(() => []),
+  ensureChannels: jest.fn(async () => {}),
+  alertNow: jest.fn(async () => {}),
+  ALERT_CHANNELS: {},
 }))
 
 jest.mock('@/lib/sound', () => ({

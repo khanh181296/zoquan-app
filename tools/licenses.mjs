@@ -49,16 +49,10 @@ const rows = Object.keys(pkg.dependencies)
 
 const assets = [
   {
-    name: 'Nunito font',
+    name: 'Be Vietnam Pro font',
     version: '',
     license: 'OFL-1.1',
-    text: readFileSync(path.join(root, 'tools/licenses/Nunito-OFL.txt'), 'utf8').trim(),
-  },
-  {
-    name: 'Weather data: MET Norway',
-    version: '',
-    license: 'CC-BY-4.0',
-    text: 'Weather data from the Norwegian Meteorological Institute (MET Norway), licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/',
+    text: readFileSync(path.join(root, 'tools/licenses/BeVietnamPro-OFL.txt'), 'utf8').trim(),
   },
 ]
 
@@ -70,4 +64,4 @@ writeFileSync(
 console.info(
   `Wrote ${rows.length + assets.length} notices; without a licence file: ${missing.join(', ') || 'none'}`,
 )
-if (!existsSync(path.join(root, 'tools/licenses/Nunito-OFL.txt'))) process.exitCode = 1
+if (!existsSync(path.join(root, 'tools/licenses/BeVietnamPro-OFL.txt'))) process.exitCode = 1

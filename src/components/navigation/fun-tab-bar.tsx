@@ -156,9 +156,7 @@ function TabButton({
         adjustsFontSizeToFit
         minimumFontScale={0.8}
         className={
-          focused
-            ? 'font-nunito-black text-[11px] text-primary'
-            : 'text-[11px] text-muted-foreground'
+          focused ? 'font-sans-black text-[11px] text-primary' : 'text-[11px] text-muted-foreground'
         }
       >
         {label}

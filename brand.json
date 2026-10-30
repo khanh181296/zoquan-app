@@ -1,10 +1,10 @@
 {
-  "name": "Wellbits App",
-  "slug": "wellbits-app",
-  "scheme": "wellbits-app",
-  "package": "com.khanhduc.wellbitsapp",
-  "color": "#FF7E55",
-  "emoji": "✨",
+  "name": "Zô Quán",
+  "slug": "zoquan",
+  "scheme": "zoquan",
+  "package": "com.khanhduc.zoquan",
+  "color": "#E39B17",
+  "emoji": "🍺",
   "reminderTimes": ["09:00", "20:00"],
   "tabEmoji": {
     "index": "🏠",

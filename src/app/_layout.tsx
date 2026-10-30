@@ -3,12 +3,13 @@ import '@/lib/theme/interop'
 import '@/lib/i18n'
 
 import {
-  Nunito_500Medium,
-  Nunito_600SemiBold,
-  Nunito_700Bold,
-  Nunito_800ExtraBold,
+  BeVietnamPro_400Regular,
+  BeVietnamPro_500Medium,
+  BeVietnamPro_600SemiBold,
+  BeVietnamPro_700Bold,
+  BeVietnamPro_800ExtraBold,
   useFonts,
-} from '@expo-google-fonts/nunito'
+} from '@expo-google-fonts/be-vietnam-pro'
 import { type Href, router, Stack, useNavigationContainerRef, usePathname } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
@@ -17,13 +18,14 @@ import { useTranslation } from 'react-i18next'
 import { ErrorFallback } from '@/components/error-fallback'
 import { appReminders, useAppStore } from '@/features/app'
 import { usePremium } from '@/features/premium'
+import { channelNames } from '@/features/pub'
 import { initAds, setAdsEnabled } from '@/lib/ads'
 import { analytics } from '@/lib/analytics'
 import { setupQueryManagers } from '@/lib/api'
 import { initFirebase, startPushNotifications } from '@/lib/firebase'
 import { initMonitoring, navigationIntegration, wrapRoot } from '@/lib/monitoring'
 import { useOtaUpdates } from '@/lib/ota'
-import { onReminderOpened, scheduleReminders } from '@/lib/reminders'
+import { ensureChannels, onReminderOpened, scheduleReminders } from '@/lib/reminders'
 import { initSound } from '@/lib/sound'
 import { loadColorSchemePreference } from '@/lib/theme'
 import { AppProviders } from '@/providers/app-providers'
@@ -45,10 +47,11 @@ function RootLayout() {
   const remindersEnabled = useAppStore((state) => state.remindersEnabled)
   const plus = usePremium((state) => state.plus)
   const [fontsLoaded, fontError] = useFonts({
-    Nunito_500Medium,
-    Nunito_600SemiBold,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    BeVietnamPro_400Regular,
+    BeVietnamPro_500Medium,
+    BeVietnamPro_600SemiBold,
+    BeVietnamPro_700Bold,
+    BeVietnamPro_800ExtraBold,
   })
   useOtaUpdates()
 
@@ -72,6 +75,11 @@ function RootLayout() {
     setAdsEnabled(!plus)
   }, [plus])
 
+  // Alert channels (each with its own sound) exist before anything is scheduled
+  useEffect(() => {
+    void ensureChannels(channelNames())
+  }, [])
+
   // Roll the reminders forward on every start; text follows the app language
   useEffect(() => {
     if (remindersEnabled) void scheduleReminders(appReminders())
@@ -90,7 +98,9 @@ function RootLayout() {
     <AppProviders>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(app)" />
-        <Stack.Screen name="body" />
+        <Stack.Screen name="table/[id]" />
+        <Stack.Screen name="checkout/[id]" />
+        <Stack.Screen name="item" />
         <Stack.Screen name="about" />
         <Stack.Screen name="licenses" />
         <Stack.Screen name="feedback" />

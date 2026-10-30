@@ -13,13 +13,14 @@
     "done": "Xong",
     "dateFormatHint": "Nhập ngày theo dạng YYYY-MM-DD",
     "minutes": "{{count}} phút",
-    "hoursMinutes": "{{hours}} giờ {{minutes}} phút",
-    "servings_one": "{{count}} người ăn",
-    "servings_other": "{{count}} người ăn"
+    "hoursMinutes": "{{hours}} giờ {{minutes}} phút"
   },
   "tabs": {
-    "home": "Trang chủ",
-    "settings": "Cài đặt"
+    "home": "Bàn",
+    "settings": "Cài đặt",
+    "menu": "Thực đơn",
+    "keg": "Bom bia",
+    "report": "Doanh thu"
   },
   "settings": {
     "title": "Cài đặt",
@@ -32,8 +33,8 @@
       "light": "Sáng",
       "dark": "Tối"
     },
-    "reminders": "Nhắc mỗi ngày",
-    "remindersHint": "Nhắc nhẹ mỗi ngày",
+    "reminders": "Thông báo của quán",
+    "remindersHint": "Bom sắp hết, bàn ngồi lâu, tổng kết cuối ngày",
     "remindersDenied": "Thông báo đang tắt. Hãy bật lại trong cài đặt điện thoại.",
     "privacy": "Quyền riêng tư quảng cáo",
     "premium": "{{app}} Plus",
@@ -46,12 +47,12 @@
     "terms": "Điều khoản sử dụng",
     "deleteData": "Xoá toàn bộ dữ liệu của tôi",
     "deleteDataConfirm": "Xoá toàn bộ dữ liệu?",
-    "deleteDataMessage": "Toàn bộ dữ liệu và cài đặt trên máy này sẽ bị xoá và không khôi phục được.",
+    "deleteDataMessage": "Thực đơn, bàn, hoá đơn và doanh thu trên máy này sẽ bị xoá và không khôi phục được.",
     "about": "Giới thiệu"
   },
   "reminders": {
-    "title": "{{app}} ✨",
-    "body": "Đến giờ rồi nè. Chạm để mở app."
+    "title": "{{app}} 🍺",
+    "body": "Mở quán thôi! Kiểm tra bom bia và bàn hôm nay."
   },
   "validation": {
     "required": "Không được để trống"
@@ -87,86 +88,14 @@
     "buy": "Nâng cấp Plus",
     "restore": "Khôi phục giao dịch",
     "comingSoon": "Gói Plus sẽ mở khi app lên store. Cảm ơn bạn đã chờ!",
-    "active": "Bạn đang dùng Plus 💛"
-  },
-  "body": {
-    "title": "Calo của tôi",
-    "hint": "Cho mình biết đôi chút về bạn, mình gợi ý nên ăn bao nhiêu mỗi ngày. Ăn để ngon, sống để khoẻ.",
-    "sex": "Giới tính",
-    "female": "Nữ",
-    "male": "Nam",
-    "age": "Tuổi",
-    "weightKg": "Cân nặng (kg)",
-    "weightLb": "Cân nặng (lb)",
-    "heightCm": "Chiều cao (cm)",
-    "heightFt": "Chiều cao (ft)",
-    "heightIn": "(in)",
-    "activity": "Bạn vận động thế nào?",
-    "activities": {
-      "sedentary": "Chủ yếu ngồi một chỗ",
-      "light": "Tập nhẹ 1–3 ngày/tuần",
-      "moderate": "Tập 3–5 ngày/tuần",
-      "active": "Tập nặng 6–7 ngày/tuần",
-      "veryActive": "Lao động chân tay hoặc tập 2 lần/ngày"
-    },
-    "goal": "Mục tiêu của bạn",
-    "goals": {
-      "lose": "Giảm cân",
-      "maintain": "Giữ cân",
-      "gain": "Tăng cân"
-    },
-    "calculate": "Tính ngay",
-    "invalid": "Tuổi 3–100, cao 80–230 cm, nặng 10–250 kg",
-    "dailyLabel": "Gợi ý cho bạn",
-    "kcalPerDay": "kcal mỗi ngày",
-    "snack": "Bữa phụ",
-    "protein": "Đạm",
-    "carbs": "Tinh bột",
-    "fat": "Chất béo",
-    "bmi": {
-      "under": "Thiếu cân",
-      "normal": "Bình thường",
-      "over": "Thừa cân",
-      "obese": "Béo phì"
-    },
-    "water": "Nước",
-    "perDay": "mỗi ngày",
-    "tipsTitle": "Thói quen nhỏ mà có võ",
-    "tips": {
-      "plate": "Nửa đĩa rau, một phần tư đạm, một phần tư cơm hoặc bún mì.",
-      "veg": "Mỗi ngày ăn rau củ quả nhiều màu.",
-      "slow": "Ăn chậm thôi, khoảng 20 phút cơ thể mới thấy no.",
-      "lose": "Giảm khoảng 0,5 kg mỗi tuần, nhanh hơn sẽ khó giữ.",
-      "gain": "Thêm một bữa phụ giàu đạm như sữa, trứng hay các loại hạt."
-    },
-    "edit": "Cập nhật thông tin",
-    "disclaimer": "Con số ước tính cho người trưởng thành khoẻ mạnh, không phải lời khuyên y tế và app không phải thiết bị y tế. Nếu đang mang thai, có bệnh lý, rối loạn ăn uống hoặc dưới 18 tuổi, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.",
-    "fit": {
-      "light": "Nhẹ so với {{meal}} của bạn (≈{{budget, number}} kcal)",
-      "fits": "Vừa đẹp cho {{meal}} của bạn (≈{{budget, number}} kcal)",
-      "hearty": "Hơi nhiều cho {{meal}} của bạn (≈{{budget, number}} kcal)"
-    },
-    "shortcutTitle": "Mình nên ăn bao nhiêu?",
-    "shortcutSubtitle": "Tính calo mỗi ngày trong 30 giây",
-    "shortcutTarget": "Mục tiêu: {{count, number}} kcal mỗi ngày",
-    "fitShort": {
-      "light": "Hơi nhẹ",
-      "fits": "Vừa đẹp",
-      "hearty": "Hơi nhiều"
-    },
-    "underweightLose": "BMI của bạn đang dưới mức khoẻ mạnh nên app không gợi ý giảm cân. Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng nhé.",
-    "estimateNote": "Ước tính theo nguyên liệu, thực tế có thể khác.",
-    "underThree": "Trẻ dưới 3 tuổi hãy hỏi bác sĩ nhi nhé: nhu cầu phụ thuộc tháng tuổi và chế độ bú.",
-    "growNote": "Dưới 18 tuổi cơ thể vẫn đang lớn, nên app gợi ý năng lượng cần để lớn khoẻ. Muốn thay đổi cân nặng, hãy hỏi bố mẹ và bác sĩ.",
-    "growing": "Đang lớn",
-    "growingHint": "Năng lượng để lớn khoẻ"
+    "active": "Bạn là thành viên Plus 🍻"
   },
   "welcome": {
     "languageTitle": "Chào mừng tới {{app}}",
-    "languageHint": "Công cụ nhỏ cho mỗi ngày nhẹ nhàng hơn. Chọn ngôn ngữ của bạn.",
-    "remindersHint": "Nhắc nhẹ mỗi ngày",
+    "languageHint": "Sổ quán bia hơi: sơ đồ bàn, gọi món, tính tiền, bom bia và doanh thu. Chọn ngôn ngữ.",
+    "remindersHint": "Báo bom sắp hết, bàn ngồi lâu và tổng kết cuối ngày",
     "next": "Tiếp tục",
-    "start": "Bắt đầu thôi!"
+    "start": "Mở quán thôi! 🍻"
   },
   "legal": {
     "contactInApp": "địa chỉ liên hệ trên trang của app ở cửa hàng ứng dụng"
@@ -174,13 +103,13 @@
   "feedback": {
     "title": "Hòm thư góp ý",
     "heading": "Cùng {{app}} lớn lên nhé!",
-    "subtitle": "Có ý tưởng, gặp lỗi hay muốn thêm món? Gửi một lời nhắn, tụi mình đọc hết.",
+    "subtitle": "Có ý tưởng, gặp lỗi hay cần thêm tính năng cho quán? Nhắn cho chúng tôi, chúng tôi đọc hết.",
     "kindLabel": "Bạn muốn góp ý về",
     "kinds": {
       "idea": "Ý tưởng",
-      "bug": "Báo lỗi",
-      "dish": "Món mới",
-      "love": "Gửi lời yêu"
+      "bug": "Lỗi",
+      "love": "Chỉ muốn chào",
+      "content": "Tính năng cho quán"
     },
     "moodLabel": "Bạn thấy app thế nào?",
     "placeholder": "Viết lời nhắn của bạn ở đây…",
@@ -189,17 +118,153 @@
     "noEmail": "Hòm thư góp ý chưa được thiết lập.",
     "noMailApp": "Không tìm thấy ứng dụng email. Gửi cho tụi mình qua {{email}}"
   },
-  "home": {
-    "title": "Xin chào! 👋",
-    "hint": "Đây là nhà của {{app}}. Mọi app Wellbits đều bắt đầu từ đây."
-  },
-  "meals": {
-    "breakfast": "Bữa sáng",
-    "lunch": "Bữa trưa",
-    "dinner": "Bữa tối"
-  },
   "about": {
     "version": "Phiên bản {{version}}",
-    "madeBy": "Được làm với 💛 bởi Wellbits Studio"
+    "madeBy": "Làm với 🍺 bởi Wellbits Studio"
+  },
+  "items": {
+    "glass": "Cốc bia hơi",
+    "jug": "Ca bia hơi (1 lít)",
+    "hanoi": "Bia Hà Nội chai",
+    "saigon": "Bia Sài Gòn chai",
+    "tiger": "Tiger lon",
+    "heineken": "Heineken lon",
+    "peanuts": "Lạc rang",
+    "tofu": "Đậu phụ rán",
+    "nem": "Nem chua rán",
+    "squid": "Mực nướng",
+    "corn": "Ngô chiên bơ",
+    "fries": "Khoai tây chiên",
+    "snails": "Ốc luộc",
+    "cucumber": "Dưa chuột",
+    "chicken": "Gà rang muối",
+    "icedTea": "Trà đá",
+    "soda": "Nước ngọt",
+    "water": "Nước suối"
+  },
+  "categories": {
+    "beer": "Bia",
+    "food": "Đồ nhậu",
+    "drink": "Nước"
+  },
+  "tables": {
+    "title": "Sơ đồ bàn",
+    "table": "Bàn {{n}}",
+    "free": "Trống",
+    "summary": "{{busy}}/{{total}} bàn có khách",
+    "openTotal": "Đang mở {{amount}}",
+    "minutes": "{{m}} phút",
+    "duration": "{{h}}g{{m}}p"
+  },
+  "order": {
+    "bill": "Hoá đơn",
+    "empty": "Chưa gọi gì. Chạm vào món để thêm.",
+    "total": "Tổng",
+    "checkout": "Tính tiền",
+    "move": "Chuyển bàn",
+    "moveTo": "Chuyển sang bàn nào?",
+    "moved": "Đã chuyển sang {{name}}",
+    "clear": "Huỷ bàn",
+    "clearConfirm": "Huỷ {{name}}?",
+    "clearMessage": "Các món đã gọi sẽ bị xoá và bia hơi được trả lại bom.",
+    "sitting": "Ngồi {{time}}",
+    "remove": "Bớt 1 {{name}}",
+    "add": "Thêm 1 {{name}}"
+  },
+  "checkout": {
+    "title": "Tính tiền · {{name}}",
+    "subtotal": "Tạm tính",
+    "discount": "Giảm giá",
+    "none": "Không",
+    "total": "Khách trả",
+    "split": "Chia đều",
+    "people_one": "{{count}} người",
+    "people_other": "{{count}} người",
+    "perPerson": "Mỗi người {{amount}}",
+    "method": "Hình thức",
+    "cash": "Tiền mặt",
+    "transfer": "Chuyển khoản",
+    "confirm": "Đã thu {{amount}}",
+    "share": "Gửi hoá đơn",
+    "paid": "Đã thu {{amount}} · {{name}}",
+    "billTitle": "HOÁ ĐƠN · {{name}}",
+    "billFooter": "Cảm ơn quý khách! Dzô! 🍻"
+  },
+  "keg": {
+    "title": "Bom bia hơi",
+    "none": "Chưa lắp bom. Chọn cỡ bom để bắt đầu theo dõi.",
+    "tap": "Lắp bom mới",
+    "size": "Bom {{l, number}} lít",
+    "left": "Còn {{l, number}} lít",
+    "glasses": "≈ {{count}} cốc nữa",
+    "tappedAt": "Lắp lúc {{time}}",
+    "adjust": "Đo lại lượng còn",
+    "adjustHint": "Nếu đong thực tế khác số trong app, chỉnh lại số lít còn.",
+    "low": "Bom sắp hết!",
+    "lowBody": "Còn khoảng {{l, number}} lít ({{count}} cốc). Chuẩn bị bom mới nhé.",
+    "hint": "Mỗi cốc, ca bia hơi bấm cho khách sẽ tự trừ vào bom.",
+    "replaceConfirm": "Lắp bom mới thay bom đang dùng?",
+    "poured": "Đã rót {{l, number}} lít"
+  },
+  "report": {
+    "title": "Doanh thu",
+    "today": "Hôm nay",
+    "bills_one": "{{count}} hoá đơn",
+    "bills_other": "{{count}} hoá đơn",
+    "average": "TB mỗi bàn",
+    "beer": "Bia hơi đã bán",
+    "litres": "{{l, number}} lít",
+    "cash": "Tiền mặt",
+    "transfer": "Chuyển khoản",
+    "discount": "Đã giảm",
+    "top": "Bán chạy hôm nay",
+    "week": "7 ngày qua",
+    "empty": "Chưa có hoá đơn nào hôm nay. Chúc quán đông khách! 🍻",
+    "history": "Hoá đơn hôm nay",
+    "deleteSale": "Xoá hoá đơn này?",
+    "deleteSaleMessage": "Doanh thu hôm nay sẽ trừ đi số tiền của hoá đơn.",
+    "sold": "×{{count}}"
+  },
+  "menu": {
+    "title": "Thực đơn",
+    "add": "Thêm món",
+    "edit": "Sửa món",
+    "name": "Tên món",
+    "price": "Giá (₫)",
+    "category": "Loại",
+    "emoji": "Biểu tượng",
+    "draught": "Rót từ bom (ml mỗi phần)",
+    "draughtHint": "Để 0 nếu không phải bia hơi. Cốc thường 300 ml, ca 1.000 ml.",
+    "delete": "Xoá món",
+    "deleteConfirm": "Xoá {{name}}?",
+    "hidden": "Đang ẩn",
+    "invalid": "Nhập tên món và giá lớn hơn 0",
+    "show": "Hiện lại",
+    "hide": "Ẩn khỏi thực đơn"
+  },
+  "pubSettings": {
+    "title": "Quán",
+    "tables": "Số bàn",
+    "kegLow": "Báo bom sắp hết khi còn",
+    "longStay": "Nhắc bàn ngồi lâu",
+    "off": "Tắt",
+    "hours_one": "{{count}} tiếng",
+    "hours_other": "{{count}} tiếng",
+    "closing": "Tổng kết cuối ngày lúc",
+    "closingHint": "Gửi thông báo doanh thu trong ngày vào giờ đóng cửa."
+  },
+  "alerts": {
+    "kegTitle": "🍺 Bom bia sắp hết",
+    "tableTitle": "🪑 {{name}} đã ngồi {{time}}",
+    "tableBody": "Hỏi khách có cần thêm gì hoặc tính tiền không nhé.",
+    "summaryTitle": "🍻 Hôm nay thu {{amount}}",
+    "summaryBody": "{{bills}} hoá đơn · {{litres, number}} lít bia hơi. Nghỉ ngơi thôi!",
+    "channelKeg": "Bom bia",
+    "channelTable": "Bàn ngồi lâu",
+    "channelSummary": "Tổng kết cuối ngày"
+  },
+  "share": {
+    "copied": "Đã chép hoá đơn, dán vào Zalo để gửi",
+    "failed": "Không gửi được"
   }
 }

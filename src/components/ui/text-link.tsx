@@ -13,7 +13,7 @@ export function TextLink({ className, children, ...props }: TextLinkProps) {
   return (
     <Link asChild {...props}>
       <Pressable accessibilityRole="link" hitSlop={8} className={className}>
-        <Text variant="label" tone="primary" className="font-nunito-bold">
+        <Text variant="label" tone="primary" className="font-sans-bold">
           {children}
         </Text>
       </Pressable>

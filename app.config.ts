@@ -89,6 +89,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         // The app's own colour and a white silhouette for the status bar (a full-colour icon shows as a blank square)
         color: brand.color,
         icon: './assets/images/android-icon-monochrome.png',
+        // Each alert rings with its own tone (Android plays the channel's sound)
+        sounds: [
+          './assets/sounds/keg_alert.wav',
+          './assets/sounds/table_alert.wav',
+          './assets/sounds/summary_alert.wav',
+        ],
       },
     ],
     [

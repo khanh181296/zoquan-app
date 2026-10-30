@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { Card, Divider, Screen, Text } from '@/components/ui'
+import { PubSettingsSection } from '@/features/pub'
 import {
   AboutSection,
   AppearanceSection,
@@ -16,6 +17,7 @@ export default function SettingsScreen() {
   return (
     <Screen scroll contentClassName="gap-4">
       <Text variant="h1">{t('settings.title')}</Text>
+      <PubSettingsSection />
       <GeneralSection />
       <AppearanceSection />
       <Card>

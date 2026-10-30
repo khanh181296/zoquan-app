@@ -9,7 +9,7 @@ export default function NotFoundScreen() {
   return (
     <Screen contentClassName="items-center justify-center gap-4">
       <Text variant="h3">{t('errors.notFound')}</Text>
-      <Link href="/" className="font-nunito-bold text-base text-primary">
+      <Link href="/" className="font-sans-bold text-base text-primary">
         {t('errors.goHome')}
       </Link>
     </Screen>

@@ -1,15 +1,4 @@
-import { BRAND } from '@/brand'
-import { i18n } from '@/lib/i18n'
-import { dailyReminders } from '@/lib/reminders'
+import { pubReminders } from '@/features/pub'
 
-/** The app's daily reminders for the next week, in the current language */
-export const appReminders = (now = new Date()) =>
-  dailyReminders(
-    BRAND.reminderTimes,
-    {
-      title: i18n.t('reminders.title', { app: BRAND.name }),
-      body: i18n.t('reminders.body', { app: BRAND.name }),
-      url: '/',
-    },
-    now,
-  )
+/** Everything the place should be told about from now on, in the current language */
+export const appReminders = (now = new Date()) => pubReminders(now)
