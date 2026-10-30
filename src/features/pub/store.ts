@@ -277,13 +277,15 @@ export const usePub = create<PubState>()(
     }),
     {
       name: 'pub',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => zustandStorage),
       migrate: (persisted) => {
         const state = persisted as PubState
         const fixed: Record<string, [string, string]> = {
           snails: ['🐌', '🐚'],
           icedTea: ['🧊', '🍵'],
+          tiger: ['🥫', '🍺'],
+          heineken: ['🥫', '🍺'],
         }
         return {
           ...state,

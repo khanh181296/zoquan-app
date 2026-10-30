@@ -13,7 +13,6 @@ import { cn } from '@/lib/utils'
 const EMOJIS = [
   '🍺',
   '🍾',
-  '🥫',
   '🍶',
   '🥜',
   '🧈',
